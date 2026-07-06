@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="icon" type="image/png" href="favicon.ico/favicon.png" />
+  </head>
+  <body>
+    <input type="text" id="eklenicek_kitap_adi" placeholder="Kitap Adı" />
+    <input type="text" id="kitap_yazari" placeholder="Kitap Yazarı" />
+    <input type="text" id="mevcut_durum" placeholder="Kitap Durumu" />
+
+    <ul id="kitap_listesi"></ul>
+
+    <button id="ekleme" onclick="ekle()">Kitap Ekle</button>
+
+    <input
+      id="cikarilacak_kitap_adi"
+      type="text"
+      placeholder="Çıkarmak istediğiniz kitabın adını girin"
+    />
+    <button id="cikar" onclick="cikarma()">Kitap Çıkar</button>
+
+    <button id="mevcut_kitaplar_listeleme" onclick="listele()">
+      Mevcut Kitapları Listele
+    </button>
+
+    <ol id="olmayan_kitaplar"></ol>
+
+    <button
+      id="mevcut_olmayan_listele"
+      onclick="mevcut_olmayan_kitaplari_listele()"
+    >
+      Mevcut Olmayan Kitapları Listele
+    </button>
+
+    <ol id="kitap_baslik_listeleme"></ol>
+
+    <input
+      id="kitap_adi"
+      type="text"
+      placeholder="Aramak istediğiniz kitabın adını girin"
+    />
+    <button id="kitap_arama" onclick="kitap_ara()">Kitap Ara</button>
+
+    <button id="alfabetik_sirala" onclick="alfabetik_sirala()">
+      Kitapları Alfabetik Sırala
+    </button>
+
+    <ul id="yazarlara_gore_listele"></ul>
+    <button id="yazarlara_gore_sirala" onclick="yazarlara_gore_sirala()">
+      Kitapları Yazarlara Göre Sırala
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
