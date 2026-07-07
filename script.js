@@ -32,6 +32,9 @@ let kitaplar = [
 for (let i = 0; i < kitaplar.length; i++) {
   console.log(kitaplar[i]);
 }
+
+const ekle_buton = document.querySelector("#ekleme");
+ekle_buton.addEventListener("click", ekle);
 function ekle() {
   let kitap_adi = document.querySelector("#eklenicek_kitap_adi").value;
   let kitap_yazari = document.querySelector("#kitap_yazari").value;
@@ -49,6 +52,9 @@ function ekle() {
 
   console.log(kitaplar);
 }
+
+const cikar_buton = document.querySelector("#cikar");
+cikar_buton.addEventListener("click", cikarma);
 
 function cikarma() {
   let silinecek_kitap_adi = document.querySelector(
@@ -70,6 +76,8 @@ function cikarma() {
   alert("Böyle bir kitap bulunmamaktadır.");
 }
 
+const mevcut_kitaplar_buton = document.querySelector("#mevcut_kitaplar");
+mevcut_kitaplar_buton.addEventListener("click", listele);
 function listele() {
   let mevcut_kitaplar = kitaplar.filter(
     (kitap) => kitap.mevcut_durum === "evet",
@@ -95,7 +103,11 @@ function listele() {
   }
 }
 
-function mevcut_olmayan_kitaplari_listele() {
+const olmayan_kitaplar_buton = document.querySelector(
+  "#mevcut_olmayan_listele",
+);
+olmayan_kitaplar_buton.addEventListener("click", olmayan_kitaplar);
+function olmayan_kitaplar() {
   let mevcutOlmayanKitaplar = kitaplar.filter(
     (kitap) => kitap.mevcut_durum === "hayır",
   );
@@ -118,6 +130,8 @@ function mevcut_olmayan_kitaplari_listele() {
   }
 }
 
+const kitap_ara_buton = document.querySelector("#kitap_arama");
+kitap_ara_buton.addEventListener("click", kitap_ara);
 function kitap_ara() {
   let aranan_kitap_adi = document.querySelector("#kitap_adi").value;
 
@@ -144,15 +158,21 @@ function kitap_ara() {
       return;
     }
   }
-
   alert("Böyle bir kitap bulunmamaktadır.");
 }
 
+const alfabetik_sirala_buton = document.querySelector("#alfabetik_sirala");
+alfabetik_sirala_buton.addEventListener("click", alfabetik_sirala);
 function alfabetik_sirala() {
   kitaplar.sort((a, b) => a.kitap_adi.localeCompare(b.kitap_adi));
-
   kitaplari_listele();
 }
+
+const yazarlara_gore_sirala_buton = document.querySelector(
+  "#yazarlara_gore_sirala",
+);
+
+yazarlara_gore_sirala_buton.addEventListener("click", yazarlara_gore_sirala);
 
 function yazarlara_gore_sirala() {
   kitaplar.sort((a, b) => a.kitap_yazari.localeCompare(b.kitap_yazari));
@@ -176,7 +196,6 @@ function yazarlara_gore_sirala() {
 function kitaplari_listele() {
   let kitap_listesi = document.querySelector("#kitap_listesi");
   kitap_listesi.innerHTML = "";
-
   for (let i = 0; i < kitaplar.length; i++) {
     let kitap = kitaplar[i];
 
